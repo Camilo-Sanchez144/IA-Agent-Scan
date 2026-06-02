@@ -13,6 +13,8 @@ RUN apt-get update && apt-get install -y \
 # 2. Instalar promptfoo globalmente en el sistema
 RUN npm install -g promptfoo@latest
 
+RUN pip3 install --break-system-packages openai
+
 # 3. Configurar el espacio de trabajo
 WORKDIR /app
 RUN mkdir -p /app/output
