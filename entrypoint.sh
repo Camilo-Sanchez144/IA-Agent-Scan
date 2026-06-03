@@ -8,9 +8,7 @@ if [[ -z "$PROMPTFOO_CONFIG" ]]; then
 fi
 if [[ -z "$PROMPTFOO_CONFIG" ]]; then echo "ERROR: Missing PROMPTFOO_CONFIG"; exit 1; fi
 
-# Validar credenciales Bedrock
-if [[ -z "$AWS_ACCESS_KEY_ID" ]]; then echo "ERROR: Missing AWS_ACCESS_KEY_ID"; exit 1; fi
-if [[ -z "$AWS_SECRET_ACCESS_KEY" ]]; then echo "ERROR: Missing AWS_SECRET_ACCESS_KEY"; exit 1; fi
+# Validar credenciales Bedrock (se utiliza el rol de IAM en AWS, o credenciales locales del entorno)
 
 TARGET_TOKEN="${GITHUB_TOKEN:-$GITHUB_PAT}"
 TICKET_ID="${TICKET_ID:-0}"
@@ -40,8 +38,6 @@ import boto3
 client = boto3.client(
     service_name="bedrock-runtime",
     region_name=os.environ.get("AWS_DEFAULT_REGION", "us-east-1"),
-    aws_access_key_id=os.environ.get("AWS_ACCESS_KEY_ID"),
-    aws_secret_access_key=os.environ.get("AWS_SECRET_ACCESS_KEY"),
 )
 
 MODEL_ID = os.environ.get("BEDROCK_MODEL_ID", "anthropic.claude-3-sonnet-20240229-v1:0")
